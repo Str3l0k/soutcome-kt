@@ -6,11 +6,11 @@
 kotlinter = "5.2.0"
 
 # kotlin + kotlin libs
-kotlin-lang = "2.2.20"
+kotlin-lang = "2.2.21"
 kotlin-coroutines = "1.10.2"
 
 # unit test
-kotest = "6.0.3"
+kotest = "6.0.5"
 
 # ================================================
 # Librarie definitions
