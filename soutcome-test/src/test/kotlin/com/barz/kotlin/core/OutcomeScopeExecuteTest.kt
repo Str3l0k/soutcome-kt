@@ -12,6 +12,8 @@ import com.barz.core.outcome.helpers.flatMap
 import com.barz.core.outcome.helpers.fold
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlin.coroutines.EmptyCoroutineContext
 
@@ -23,8 +25,10 @@ class OutcomeScopeExecuteTest : FunSpec(
                     execute(
                         action = { Unit.asOutcomeSuccess() },
                         onError = { throw IllegalAccessException() },
-                    ) shouldBe Unit
+                    )
                 }
+
+                outcome shouldBe Unit.asSuccess()
 
                 outcome<String, Float> {
                     "Test"
@@ -66,6 +70,36 @@ class OutcomeScopeExecuteTest : FunSpec(
                 }
 
                 outcome2 shouldBe Unit.asOutcomeError()
+            }
+
+            suspend fun foo() {
+                delay(1)
+            }
+
+            test("Unit Error with suspending raise") {
+                runBlocking {
+                    val outcome = outcome<Unit, Unit> {
+                        execute<Unit, Unit>(
+                            action = { Unit.asOutcomeError() },
+                            onError = {
+                                @Suppress("UNUSED_EXPRESSION")
+                                it
+                            },
+                        )
+                    }
+
+                    outcome shouldBe Unit.asOutcomeError()
+
+                    val outcome2 = outcome<Unit, Unit> {
+                        Unit
+                            .asError()
+                            .raiseOnError {
+                                foo()
+                            }
+                    }
+
+                    outcome2 shouldBe Unit.asOutcomeError()
+                }
             }
 
             test("Unit Error mapped to Int") {
