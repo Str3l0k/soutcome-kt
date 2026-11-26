@@ -3,14 +3,14 @@
 # ================================================
 [versions]
 # build config
-kotlinter = "5.2.0"
+kotlinter = "5.7.0"
 
 # kotlin + kotlin libs
-kotlin-lang = "2.2.21"
-kotlin-coroutines = "1.10.2"
+kotlin-lang = "2.4.21"
+kotlin-coroutines = "1.11.0"
 
 # unit test
-kotest = "6.0.5"
+kotest = "6.2.0"
 
 # ================================================
 # Librarie definitions
@@ -32,5 +32,6 @@ build-maven-central-publish-plugin = { module = "com.vanniktech:gradle-maven-pub
 # ================================================
 
 [plugins]
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin-lang" }
 org-jetbrains-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin-lang" }
 kotlinter = { id = "org.jmailen.kotlinter", version.ref = "kotlinter" }
