@@ -1,5 +1,5 @@
 plugins {
-    id("kotlin-library-config")
+    id("kotlin-multiplatform-library-config")
     id("publish-to-maven-central")
 }
 
@@ -7,9 +7,21 @@ kotlin {
     println("Kotlin version: ${libs.versions.kotlin.lang.get()}")
     println("Project version: ${project.generateVersion()}")
 
-    version = project.generateVersion()
-}
+    jvm()
+    js {
+        browser()
+        nodejs()
+    }
 
-dependencies {
-    implementation(libs.kotlin.coroutines)
+    jvmToolchain(17)
+
+    version = project.generateVersion()
+
+    sourceSets {
+        commonMain {
+            dependencies {
+                implementation(libs.kotlin.coroutines)
+            }
+        }
+    }
 }
