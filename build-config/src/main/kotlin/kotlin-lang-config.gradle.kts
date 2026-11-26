@@ -9,7 +9,7 @@ tasks.withType<KotlinCompile> {
         freeCompilerArgs.set(
             listOf(),
         )
-        languageVersion.set(KotlinVersion.KOTLIN_2_0)
-        apiVersion.set(KotlinVersion.KOTLIN_2_0)
+        languageVersion.set(KotlinVersion.KOTLIN_2_4)
+        apiVersion.set(KotlinVersion.KOTLIN_2_4)
     }
 }

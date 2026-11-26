@@ -1,5 +1,4 @@
 plugins {
-    `java-library`
     id("kotlin")
     id("kotlin-lang-config")
 }
