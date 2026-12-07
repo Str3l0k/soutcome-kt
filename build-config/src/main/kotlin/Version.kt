@@ -1,9 +1,9 @@
 import org.gradle.api.Project
 
 const val MAJOR = 1
-const val MINOR = 3
+const val MINOR = 4
 const val PATCH = 0
-const val IS_TEST = false
+const val IS_TEST = true
 const val IS_SNAPSHOT = false
 
 @Suppress("UnusedReceiverParameter")
