@@ -7,12 +7,12 @@ inline fun <reified S, reified E> outcome(block: OutcomeScope<S, E>.() -> S): Ou
     val scope = OutcomeScope<S, E>()
 
     return try {
-        val value: S = scope.block()
-        Outcome.Success<S, E>(value)
+        val successValue: S = scope.block()
+        Outcome.Success<S, E>(successValue)
     } catch (oec: OutcomeErrorException) {
-        Outcome.Error<S, E>(oec.error as E)
+        Outcome.Error<S, E>(errorValue = oec.error as E)
     } catch (e: Throwable) {
-        val selectedExceptionHandler = scope.getExceptionHandlerOrThrow(e)
+        val selectedExceptionHandler: (Throwable) -> E = scope.getExceptionHandlerOrThrow(e)
         Outcome.Error<S, E>(selectedExceptionHandler(e))
     }
 }

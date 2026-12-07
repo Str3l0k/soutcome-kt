@@ -7,6 +7,7 @@ import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.InvocationKind.EXACTLY_ONCE
 import kotlin.contracts.contract
+import kotlin.reflect.KClass
 
 @OptIn(ExperimentalContracts::class)
 class OutcomeScope<S, E>
@@ -18,11 +19,16 @@ class OutcomeScope<S, E>
         }
 
         @PublishedApi
-        internal val exceptionHandler = mutableMapOf<String, (Throwable) -> E>()
+        internal val exceptionHandlers = mutableMapOf<KClass<*>, (Throwable) -> E>()
+
+        @PublishedApi
+        internal var fallbackExceptionHandler: ((Throwable) -> E)? = null
 
         @PublishedApi
         internal inline fun <reified T : Throwable> getExceptionHandlerOrThrow(throwable: T): (T) -> E =
-            exceptionHandler.getOrDefault(throwable::class.java.canonicalName) { throw throwable }
+            exceptionHandlers.getOrElse(throwable::class) {
+                fallbackExceptionHandler ?: throw throwable
+            }
 
         inline fun validate(
             condition: () -> Boolean,
@@ -67,8 +73,12 @@ class OutcomeScope<S, E>
         }
 
         @Suppress("UNCHECKED_CAST")
-        inline fun <reified T : Throwable> registerCatch(noinline onCatch: (T) -> E) {
-            exceptionHandler[T::class.java.canonicalName] = onCatch as (Throwable) -> E
+        inline fun <reified T> registerCatch(noinline onCatch: (T) -> E) where T : Throwable {
+            exceptionHandlers[T::class] = onCatch as (Throwable) -> E
+        }
+
+        fun registerCatchFallback(onCatch: (Throwable) -> E) {
+            fallbackExceptionHandler = onCatch
         }
 
         /**
@@ -88,13 +98,6 @@ class OutcomeScope<S, E>
                 is Outcome.Success -> this
             }
         }
-
-        //         fun <S1, E1> Outcome<S1, E1>.raiseOnError(onError: (E1) -> E): S1 {
-        //             when (this) {
-        //                 is Outcome.Error -> raise(onError(this.error))
-        //                 is Outcome.Success -> return this.value
-        //             }
-        //         }
 
         inline fun <S1, E1> Outcome<S1, E1>.raiseOnError(onError: (E1) -> E): S1 {
             when (this) {
