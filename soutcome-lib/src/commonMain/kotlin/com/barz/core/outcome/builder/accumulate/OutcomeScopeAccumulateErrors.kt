@@ -16,7 +16,6 @@ import com.barz.core.outcome.helpers.asSuccess
  * **Returns** outcome with either success if no errors occurred or all accumulated errors
  * as List.
  */
-@Suppress("UnusedReceiverParameter")
 inline fun <Success, Error> OutcomeScope<Success, List<Error>>.accumulateErrors(
     block: AccumulateScope<Success, Error>.() -> Success,
 ): Outcome<Success, List<Error>> {

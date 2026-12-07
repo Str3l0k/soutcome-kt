@@ -11,7 +11,3 @@ java {
 getTasks().withType<Test>().configureEach {
     useJUnitPlatform()
 }
-
-task("testUnitTest") {
-    dependsOn("test")
-}
