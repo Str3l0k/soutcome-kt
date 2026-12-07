@@ -4,8 +4,8 @@ plugins {
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
+    sourceCompatibility = SDKConfig.JAVA_VERSION
+    targetCompatibility = SDKConfig.JAVA_VERSION
 }
 
 getTasks().withType<Test>().configureEach {

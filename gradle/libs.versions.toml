@@ -6,7 +6,7 @@
 kotlinter = "5.7.0"
 
 # kotlin + kotlin libs
-kotlin-lang = "2.4.21"
+kotlin-lang = "2.5.0"
 kotlin-coroutines = "1.11.0"
 
 # unit test
