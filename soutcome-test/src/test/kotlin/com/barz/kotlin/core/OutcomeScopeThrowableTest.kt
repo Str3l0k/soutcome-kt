@@ -1,5 +1,3 @@
-@file:Suppress("UNREACHABLE_CODE")
-
 package com.barz.kotlin.core
 
 import com.barz.core.outcome.builder.outcome
@@ -24,6 +22,52 @@ class OutcomeScopeThrowableTest : FunSpec(
                 }
 
                 outcome shouldBe "TEST".asOutcomeError()
+            }
+
+            test("Registered fallback catch NOT triggered") {
+                val outcome = outcome<Unit, String> {
+                    registerCatch<Exception> {
+                        "General exception"
+                    }
+
+                    registerCatch<IllegalAccessException> { exception ->
+                        exception.message ?: ""
+                    }
+
+                    registerCatchFallback {
+                        "Not expected"
+                    }
+
+                    execute<Unit, Unit>(
+                        action = { throw IllegalAccessException("TEST") },
+                        onError = { throw IllegalStateException() },
+                    )
+                }
+
+                outcome shouldBe "TEST".asOutcomeError()
+            }
+
+            test("Registered fallback catch triggered") {
+                val outcome = outcome<Unit, String> {
+                    registerCatch<Exception> {
+                        "General exception"
+                    }
+
+                    registerCatch<IllegalAccessException> { exception ->
+                        exception.message ?: ""
+                    }
+
+                    registerCatchFallback {
+                        "Unexpected exception"
+                    }
+
+                    execute<Unit, Unit>(
+                        action = { throw IllegalArgumentException("TEST") },
+                        onError = { throw IllegalStateException() },
+                    )
+                }
+
+                outcome shouldBe "Unexpected exception".asOutcomeError()
             }
 
             test("Unexpected exception during execute") {
