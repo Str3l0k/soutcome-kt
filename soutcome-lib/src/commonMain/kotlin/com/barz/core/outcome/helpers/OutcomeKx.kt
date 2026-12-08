@@ -28,6 +28,20 @@ fun <S, E> Outcome<S, E>.isError(): Boolean {
     return this is Error
 }
 
+fun <S, E> Outcome<S, E>.onSuccess(block: () -> Unit): Outcome<S, E> {
+    if (this is Success) {
+        block()
+    }
+    return this
+}
+
+fun <S, E> Outcome<S, E>.onError(block: () -> Unit): Outcome<S, E> {
+    if (this is Error) {
+        block()
+    }
+    return this
+}
+
 fun <S, E> Outcome<S, E>.unwrap(): S = (this as Success).value
 
 fun <S> S.asSuccess(): Outcome<S, Nothing> = Outcome.Success(successValue = this)
