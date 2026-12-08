@@ -12,6 +12,8 @@ kotlin {
         browser()
         nodejs()
     }
+    linuxX64()
+    linuxArm64()
 
     jvmToolchain(17)
 
