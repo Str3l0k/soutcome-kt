@@ -28,14 +28,14 @@ fun <S, E> Outcome<S, E>.isError(): Boolean {
     return this is Error
 }
 
-fun <S, E> Outcome<S, E>.onSuccess(block: () -> Unit): Outcome<S, E> {
+inline fun <reified S, reified E> Outcome<S, E>.onSuccess(block: () -> Unit): Outcome<S, E> {
     if (this is Success) {
         block()
     }
     return this
 }
 
-fun <S, E> Outcome<S, E>.onError(block: () -> Unit): Outcome<S, E> {
+inline fun <reified S, reified E> Outcome<S, E>.onError(block: () -> Unit): Outcome<S, E> {
     if (this is Error) {
         block()
     }
